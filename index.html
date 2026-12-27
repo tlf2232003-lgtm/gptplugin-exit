@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>GPTPluginExit — Offline Custom GPT to Project Converter</title>
+  <meta name="description" content="Convert saved Custom GPT instructions and OpenAPI Actions offline into ChatGPT Project instructions and MCP tool skeletons. Secrets masked, zero uploads." />
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/gptplugin-exit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GPTPluginExit — Rebuild Saved Custom GPTs as Projects &amp; MCP Tool Skeletons" />
+  <meta property="og:description" content="Custom GPT Actions don&#x27;t transfer in OpenAI&#x27;s official migration. Convert your saved instructions and OpenAPI specs locally, with suspected secrets masked." />
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/gptplugin-exit/" />
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/gptplugin-exit/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GPTPluginExit — Rebuild Saved Custom GPTs as Projects &amp; MCP Tool Skeletons" />
+  <meta name="twitter:description" content="Custom GPT Actions don&#x27;t transfer in OpenAI&#x27;s official migration. Convert your saved instructions and OpenAPI specs locally, with suspected secrets masked." />
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/gptplugin-exit/og-image.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "GPTPluginExit",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web Browser",
+      "url": "https://tlf2232003-lgtm.github.io/gptplugin-exit/",
+      "description": "Convert saved Custom GPT instructions and OpenAPI Actions offline into ChatGPT Project instructions and MCP tool skeletons. Secrets masked, zero uploads.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free single-GPT conversion",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro offline pack",
+          "price": "19",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When did OpenAI retire Custom GPTs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The standard retirement was December 11, 2026 at 10:00 PT (18:00 UTC). Only FedRAMP workspaces and Enterprise workspaces with an eligible, approved extension have a retirement date of February 28, 2027. Enterprise administrators can migrate through the ChatGPT Admin plugin until February 28, 2027, but this does not extend the availability of the original GPTs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I still view my old Custom GPT conversations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Existing conversations remain available in your chat history. They cannot be moved into a Project."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do custom Actions transfer during the official migration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Custom Actions do not transfer. Rebuilding connections may require a custom MCP server and technical setup, and the rebuilt connection may not have every capability of the original Action."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can GPTPluginExit recover a retired GPT from its link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It only converts instructions, knowledge files, and Actions specifications that you saved yourself. It does not replace OpenAI's official migration to plugins."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to sharing after migration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A migrated plugin is private by default. It is not installed automatically and does not automatically give other people access. On ChatGPT web, the creator can download a personal plugin ZIP to share with people who have access; this creates a copy without the original sharing recipients or public URL."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<main class="wrap">
+  <header class="card hero">
+    <div class="badge-row">
+      <span class="badge accent">Runs locally · No uploads</span>
+      <span class="badge">Free single-GPT conversion</span>
+    </div>
+    <h1>Offline Custom GPT Converter: Turn Saved Instructions &amp; Actions into Projects and MCP Skeletons</h1>
+    <p class="lead">Turn the Custom GPT instructions and knowledge files you saved into a draft for a ChatGPT Project. Convert OpenAPI Actions into an MCP server skeleton to help rebuild your connections.</p>
+    <div class="alert warn"><strong>Before you start:</strong> Use <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq" target="_blank" rel="noopener">OpenAI's official migration</a> if it is available to you. This independent tool does not replace the official plugin migration and cannot retrieve content from a retired GPT link. Do not paste API keys or passwords.</div>
+  </header>
+
+  <section class="card">
+    <h2>1. Add your saved Custom GPT content</h2>
+    <p class="muted">Files are read in your browser and are not uploaded or saved. Suspected secrets are masked when you convert.</p>
+    <div class="btn-row">
+      <button type="button" id="btnSample">Load sample</button>
+      <button type="button" id="btnClear">Clear all</button>
+    </div>
+    <label for="gptName">GPT name</label>
+    <input type="text" id="gptName" placeholder="My GPT" autocomplete="off" />
+    <label for="instructions">Saved instructions</label>
+    <textarea id="instructions" rows="7" placeholder="Paste the instructions you saved from your Custom GPT..."></textarea>
+    <div class="btn-row"><label class="file-btn">Load instructions file<input type="file" id="instructionFile" accept=".txt,.md,.markdown,.json,.yaml,.yml" /></label></div>
+
+    <label for="knowledgeText">Knowledge text (optional)</label>
+    <textarea id="knowledgeText" rows="4" placeholder="Paste saved reference content, or load a local file below."></textarea>
+    <div class="btn-row"><label class="file-btn">Load knowledge file<input type="file" id="knowledgeFiles" /></label></div>
+    <p class="muted">Text, Markdown, CSV, JSON, and YAML files are scanned locally. PDF, Word, and other binary files are listed by name only.</p>
+    <div id="knowledgeStatus" class="muted"></div>
+
+    <label for="actions">Actions specification (optional OpenAPI JSON or YAML)</label>
+    <textarea id="actions" rows="7" spellcheck="false" placeholder="Paste the OpenAPI specification you saved from your GPT Actions..."></textarea>
+    <div class="btn-row"><label class="file-btn">Load Actions file<input type="file" id="actionFiles" accept=".json,.yaml,.yml,.txt" /></label></div>
+    <div id="actionStatus" class="muted"></div>
+    <div class="btn-row"><button type="button" class="primary" id="btnConvert">Convert offline</button></div>
+    <div id="status" class="muted" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="outputCard" hidden>
+    <h2>2. Review your converted content</h2>
+    <div id="resultSelectWrap" hidden><label for="resultSelect">Converted GPT</label><select id="resultSelect"></select></div>
+    <div id="warningsWrap" class="alert warn" hidden><strong>Review notes</strong><pre id="warningsOut" class="plain"></pre></div>
+    <h3>ChatGPT Project draft</h3>
+    <pre id="projectOut" class="output"></pre>
+    <h3>MCP server skeleton</h3>
+    <p class="muted">Requires Node.js 18 or later. API requests are disabled by default. Review the code, configure authentication through environment variables, and test it before enabling requests.</p>
+    <pre id="mcpOut" class="output"></pre>
+    <h3>Migration checklist</h3>
+    <pre id="checklistOut" class="output"></pre>
+    <div class="btn-row">
+      <button type="button" class="primary" id="btnProject">Download Project draft (.md)</button>
+      <button type="button" id="btnServer">Download MCP server (.cjs)</button>
+      <button type="button" id="btnKnowledge">Download masked knowledge</button>
+      <button type="button" class="pro" id="btnBundle" hidden>Download complete bundle (.zip)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Pro offline batch conversion</h2>
+    <div class="badge-row"><span class="badge accent" id="proPriceBadge">Pro offline pack</span></div>
+    <p class="muted" id="proStatus"></p>
+    <div class="btn-row" id="proUnlockRow">
+      <input type="text" id="unlockCode" aria-label="Pro unlock code" placeholder="GPTX-PRO-XXXX" style="max-width:220px" autocomplete="off" />
+      <button type="button" class="primary" id="btnUnlockPro">Unlock Pro</button>
+      <a id="checkoutLink" href="https://soldevtools.sell.app" target="_blank" rel="noopener" class="file-btn" hidden>Get Pro Offline Pack</a>
+    </div>
+    <div id="batchControls" hidden>
+      <label for="batchInput">Saved GPTs as a JSON or YAML array</label>
+      <p class="muted">Each item can contain <code>name</code>, <code>instructions</code>, <code>knowledge</code> (an array of objects with <code>name</code> and <code>content</code>), and <code>actions</code> (an OpenAPI object or an array of them).</p>
+      <textarea id="batchInput" rows="7" spellcheck="false" placeholder='[{"name":"My GPT","instructions":"...","knowledge":[],"actions":[]}]'></textarea>
+      <div class="btn-row">
+        <label class="file-btn">Load batch file<input type="file" id="batchFile" accept=".json,.yaml,.yml" /></label>
+        <button type="button" class="primary" id="btnBatch">Convert batch offline</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Custom GPT retirement dates</h2>
+    <label for="workspaceType">Workspace</label>
+    <select id="workspaceType">
+      <option value="standard">Standard workspace</option>
+      <option value="extended">FedRAMP or Enterprise with an approved extension</option>
+      <option value="enterprise">Enterprise administrator migration</option>
+    </select>
+    <p id="workspaceInfo">Standard Custom GPTs retired on December 11, 2026 at 10:00 PT (18:00 UTC). After that date, migration within ChatGPT is available only to customers with an extension.</p>
+    <p class="muted">A ChatGPT Project is one alternative named by OpenAI: you can add instructions and reference files to it. Existing conversations stay in chat history and cannot be moved into a Project. Projects do not transfer custom Actions or sharing settings.</p>
+    <p class="muted">After retirement, links to unmigrated GPTs show Not Found. Links to migrated GPTs open the plugin details only for people who have access to that plugin.</p>
+    <p><a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq" target="_blank" rel="noopener">OpenAI: Custom GPT retirement and migration FAQ</a></p>
+  </section>
+
+  <section class="card faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>When did OpenAI retire Custom GPTs?</summary><p>The standard retirement was December 11, 2026 at 10:00 PT (18:00 UTC). Only FedRAMP workspaces and Enterprise workspaces with an eligible, approved extension have a retirement date of February 28, 2027. Enterprise administrators can migrate through the ChatGPT Admin plugin until February 28, 2027, but this does not extend the availability of the original GPTs.</p></details>
+<details><summary>Can I still view my old Custom GPT conversations?</summary><p>Yes. Existing conversations remain available in your chat history. They cannot be moved into a Project.</p></details>
+<details><summary>Do custom Actions transfer during the official migration?</summary><p>No. Custom Actions do not transfer. Rebuilding connections may require a custom MCP server and technical setup, and the rebuilt connection may not have every capability of the original Action.</p></details>
+<details><summary>Can GPTPluginExit recover a retired GPT from its link?</summary><p>No. It only converts instructions, knowledge files, and Actions specifications that you saved yourself. It does not replace OpenAI&#x27;s official migration to plugins.</p></details>
+<details><summary>What happens to sharing after migration?</summary><p>A migrated plugin is private by default. It is not installed automatically and does not automatically give other people access. On ChatGPT web, the creator can download a personal plugin ZIP to share with people who have access; this creates a copy without the original sharing recipients or public URL.</p></details>
+    <p class="muted" id="affiliateDisclosure"></p>
+  </section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/affiliates.js"></script>
+<script src="assets/js-yaml.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
